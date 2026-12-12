@@ -150,9 +150,9 @@ export function UseCaseTabs({ useCases }: UseCaseTabsProps) {
                     <Image
                       src={item.imageUrl}
                       alt={`${item.brandName} ${item.modelName}`}
-                      width={520}
-                      height={300}
-                      className="h-28 w-full object-cover"
+                      width={640}
+                      height={400}
+                      className="aspect-[16/10] w-full object-cover"
                     />
                   </div>
                   <div className="flex items-center justify-between gap-2">

@@ -44,10 +44,10 @@ export function CarCard({ item, showVariantBadge = false, priority = false }: Ca
         <Image
           src={item.model.imageUrl}
           alt={`${item.model.brand.name} ${item.model.name} ${item.model.bodyStyle}`}
-          width={520}
-          height={300}
+          width={640}
+          height={400}
           priority={priority}
-          className="h-44 w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+          className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
         />
         <span className="sr-only">
           View {item.model.brand.name} {item.model.name} specifications

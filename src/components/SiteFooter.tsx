@@ -126,6 +126,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/credits" className="hover:text-blue-700 dark:hover:text-blue-400">
+                  Image credits
+                </Link>
+              </li>
+              <li>
                 <Link href="/sitemap.xml" className="hover:text-blue-700 dark:hover:text-blue-400">
                   Sitemap
                 </Link>

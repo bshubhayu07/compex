@@ -63,10 +63,10 @@ export function HeroCompareMockup({ matrix }: HeroCompareMockupProps) {
                       <Image
                         src={v.imageUrl}
                         alt={`${v.brandName} ${v.modelName}`}
-                        width={520}
-                        height={300}
+                        width={640}
+                        height={400}
                         priority
-                        className="h-16 w-full object-cover"
+                        className="aspect-[16/10] w-full object-cover"
                       />
                     </Link>
                     <Link

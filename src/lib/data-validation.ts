@@ -1,6 +1,9 @@
 import type { BrandSeed, FeatureValueInput, ModelSeedInput } from "@/data/cars-seed-data";
+import type { ImageCreditEntry } from "@/data/image-credits";
 import { SEGMENTS, type FeatureDefinition } from "@/lib/types";
 import { isSafeExternalHttpsUrl, isSafeLocalCarImagePath } from "@/lib/url-security";
+
+export const MAX_CAR_IMAGE_BYTES = 150 * 1024; // 150 KiB
 
 const REQUIRED_BRANDS = [
   "Maruti Suzuki",
@@ -21,11 +24,13 @@ export interface DatasetValidationInput {
   brands: BrandSeed[];
   models: ModelSeedInput[];
   features: FeatureDefinition[];
+  imageCredits?: ImageCreditEntry[];
   buildFeatureMap: (
     model: ModelSeedInput,
     variant: ModelSeedInput["variants"][number]
   ) => Record<string, FeatureValueInput>;
   checkAssetExists?: (imageUrl: string) => boolean;
+  getAssetSizeBytes?: (imageUrl: string) => number | null;
 }
 
 export interface DatasetValidationResult {
@@ -36,6 +41,8 @@ export interface DatasetValidationResult {
     variantCount: number;
     featureCount: number;
     modelsBySegment: Record<string, number>;
+    realPhotoCount: number;
+    fallbackIllustrationCount: number;
   };
 }
 
@@ -72,10 +79,22 @@ export function validateDataset(input: DatasetValidationInput): DatasetValidatio
     }
   }
 
+  const creditBySlug = new Map<string, ImageCreditEntry>();
+  if (input.imageCredits) {
+    for (const credit of input.imageCredits) {
+      if (creditBySlug.has(credit.modelSlug)) {
+        errors.push(`Duplicate image credit entry for ${credit.modelSlug}`);
+      }
+      creditBySlug.set(credit.modelSlug, credit);
+    }
+  }
+
   const modelsBySegment: Record<string, number> = { SUV: 0, MUV: 0, SEDAN: 0 };
   const modelSlugs = new Set<string>();
   const variantSlugs = new Set<string>();
   let variantCount = 0;
+  let realPhotoCount = 0;
+  let fallbackIllustrationCount = 0;
 
   for (const model of input.models) {
     if (!brandSlugs.has(model.brandSlug)) {
@@ -102,8 +121,52 @@ export function validateDataset(input: DatasetValidationInput): DatasetValidatio
 
     if (!isSafeLocalCarImagePath(model.imageUrl)) {
       errors.push(`Model ${model.name} has invalid local imageUrl: ${model.imageUrl}`);
-    } else if (input.checkAssetExists && !input.checkAssetExists(model.imageUrl)) {
-      errors.push(`Missing image asset on disk for ${model.name}: ${model.imageUrl}`);
+    } else {
+      if (input.checkAssetExists && !input.checkAssetExists(model.imageUrl)) {
+        errors.push(`Missing image asset on disk for ${model.name}: ${model.imageUrl}`);
+      }
+      if (input.getAssetSizeBytes) {
+        const sizeBytes = input.getAssetSizeBytes(model.imageUrl);
+        if (sizeBytes === null) {
+          errors.push(`Missing image file size for ${model.name}: ${model.imageUrl}`);
+        } else if (sizeBytes > MAX_CAR_IMAGE_BYTES) {
+          errors.push(
+            `Image file oversized for ${model.name}: ${sizeBytes} bytes (max ${MAX_CAR_IMAGE_BYTES} bytes)`
+          );
+        }
+      }
+    }
+
+    if (input.imageCredits) {
+      const credit = creditBySlug.get(model.slug);
+      if (!credit) {
+        errors.push(`Missing image credit entry for model ${model.slug}`);
+      } else {
+        if (credit.imageUrl !== model.imageUrl) {
+          errors.push(
+            `Image credit URL mismatch for ${model.slug}: ${credit.imageUrl} !== ${model.imageUrl}`
+          );
+        }
+        if (credit.isFallback) {
+          fallbackIllustrationCount++;
+        } else {
+          realPhotoCount++;
+          if (!credit.imageUrl.endsWith(".webp")) {
+            errors.push(`Non-fallback photo for ${model.slug} must be WebP: ${credit.imageUrl}`);
+          }
+          if (!credit.sourceUrl || !isSafeExternalHttpsUrl(credit.sourceUrl)) {
+            errors.push(
+              `Image credit for ${model.slug} has invalid sourceUrl: ${credit.sourceUrl}`
+            );
+          }
+          if (!credit.author.trim()) {
+            errors.push(`Image credit for ${model.slug} is missing author`);
+          }
+          if (!credit.license.trim()) {
+            errors.push(`Image credit for ${model.slug} is missing license`);
+          }
+        }
+      }
     }
 
     if (model.lengthMm < 2500 || model.lengthMm > 6000) {
@@ -212,6 +275,8 @@ export function validateDataset(input: DatasetValidationInput): DatasetValidatio
       variantCount,
       featureCount: input.features.length,
       modelsBySegment,
+      realPhotoCount,
+      fallbackIllustrationCount,
     },
   };
 }

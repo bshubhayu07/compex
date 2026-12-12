@@ -229,7 +229,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "maruti-suzuki-brezza",
     segment: "SUV",
     bodyStyle: "Sub-4m Compact SUV",
-    imageUrl: "/images/cars/maruti-suzuki-brezza.svg",
+    imageUrl: "/images/cars/maruti-suzuki-brezza.webp",
     summary:
       "Popular sub-compact SUV offering a 1.5L K-Series petrol/CNG powertrain and 5-star BNCAP safety.",
     sourceUrl: "https://www.marutisuzuki.com/brezza",
@@ -344,7 +344,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "maruti-suzuki-grand-vitara",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/maruti-suzuki-grand-vitara.svg",
+    imageUrl: "/images/cars/maruti-suzuki-grand-vitara.webp",
     summary:
       "Mid-size Nexa SUV offering both Smart Hybrid AWD and ultra-efficient Strong Hybrid powertrains.",
     sourceUrl: "https://www.nexaexperience.com/grand-vitara",
@@ -432,7 +432,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "hyundai-creta",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/hyundai-creta.svg",
+    imageUrl: "/images/cars/hyundai-creta.webp",
     summary:
       "India's bestselling mid-size SUV featuring Level 2 ADAS, panoramic sunroof, and 3 engine choices.",
     sourceUrl: "https://www.hyundai.com/in/en/find-a-car/creta/highlights",
@@ -547,7 +547,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "hyundai-venue",
     segment: "SUV",
     bodyStyle: "Sub-4m Compact SUV",
-    imageUrl: "/images/cars/hyundai-venue.svg",
+    imageUrl: "/images/cars/hyundai-venue.webp",
     summary:
       "Feature-packed compact SUV with ADAS on top trims, 6 airbags standard, and a 5-star BNCAP rating.",
     sourceUrl: "https://www.hyundai.com/in/en/find-a-car/venue/highlights",
@@ -633,7 +633,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "kia-seltos",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/kia-seltos.svg",
+    imageUrl: "/images/cars/kia-seltos.webp",
     summary:
       "Sharp-looking mid-size SUV with 5-star BNCAP rating, dual 10.25-inch screens, and 17-feature Level 2 ADAS.",
     sourceUrl: "https://www.kia.com/in/our-vehicles/seltos/showroom.html",
@@ -748,7 +748,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "kia-sonet",
     segment: "SUV",
     bodyStyle: "Sub-4m Compact SUV",
-    imageUrl: "/images/cars/kia-sonet.svg",
+    imageUrl: "/images/cars/kia-sonet.webp",
     summary:
       "Feature-dense compact SUV offering ventilated seats, Level 1 ADAS, and diesel automatic refinement.",
     sourceUrl: "https://www.kia.com/in/our-vehicles/sonet/showroom.html",
@@ -834,7 +834,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "tata-nexon",
     segment: "SUV",
     bodyStyle: "Sub-4m Compact SUV",
-    imageUrl: "/images/cars/tata-nexon.svg",
+    imageUrl: "/images/cars/tata-nexon.webp",
     summary:
       "5-star BNCAP & GNCAP safety benchmark available across turbo-petrol, diesel, CNG, and long-range EV.",
     sourceUrl: "https://cars.tatamotors.com/suv/nexon",
@@ -952,7 +952,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "mahindra-xuv-3xo",
     segment: "SUV",
     bodyStyle: "Sub-4m Compact SUV",
-    imageUrl: "/images/cars/mahindra-xuv-3xo.svg",
+    imageUrl: "/images/cars/mahindra-xuv-3xo.webp",
     summary:
       "Wide-stance compact SUV with 5-star BNCAP safety, segment-first panoramic sunroof, and Level 2 ADAS.",
     sourceUrl: "https://auto.mahindra.com/suv/xuv-3xo",
@@ -1038,7 +1038,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "mahindra-xuv700",
     segment: "SUV",
     bodyStyle: "3-Row Mid-Size SUV",
-    imageUrl: "/images/cars/mahindra-xuv700.svg",
+    imageUrl: "/images/cars/mahindra-xuv700.webp",
     summary:
       "Flagship 5/7-seater SUV with 200 PS turbo-petrol or 185 PS diesel AWD, twin 10.25-inch displays, and Level 2 ADAS.",
     sourceUrl: "https://auto.mahindra.com/suv/xuv700",
@@ -1124,7 +1124,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "toyota-urban-cruiser-hyryder",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/toyota-urban-cruiser-hyryder.svg",
+    imageUrl: "/images/cars/toyota-urban-cruiser-hyryder.webp",
     summary:
       "Strong-hybrid and mild-hybrid SUV delivering up to 27.97 km/l with Toyota's 3-year/1L km warranty.",
     sourceUrl: "https://www.toyotabharat.com/showroom/hyryder/",
@@ -1212,7 +1212,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "honda-elevate",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/honda-elevate.svg",
+    imageUrl: "/images/cars/honda-elevate.webp",
     summary:
       "Upright mid-size SUV boasting class-leading 220 mm ground clearance, 458L boot, and Honda Sensing ADAS.",
     sourceUrl: "https://www.hondacarindia.com/honda-elevate",
@@ -1298,7 +1298,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "mg-astor",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/mg-astor.svg",
+    imageUrl: "/images/cars/mg-astor.webp",
     summary:
       "Tech-focused mid-size SUV with plush soft-touch cabin, panoramic sunroof, and Level 2 ADAS.",
     sourceUrl: "https://www.mgmotor.co.in/vehicles/mgastor",
@@ -1384,7 +1384,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "skoda-kushaq",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/skoda-kushaq.svg",
+    imageUrl: "/images/cars/skoda-kushaq.webp",
     summary:
       "5-star GNCAP European SUV built on the MQB-A0-IN platform with punchy 1.0L and 1.5L TSI turbo engines.",
     sourceUrl: "https://www.skoda-auto.co.in/models/kushaq/kushaq",
@@ -1470,7 +1470,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "volkswagen-taigun",
     segment: "SUV",
     bodyStyle: "Mid-Size SUV",
-    imageUrl: "/images/cars/volkswagen-taigun.svg",
+    imageUrl: "/images/cars/volkswagen-taigun.webp",
     summary:
       "5-star GNCAP German SUV delivering crisp handling, ventilated front seats, and 1.5L TSI EVO performance.",
     sourceUrl: "https://www.volkswagen.co.in/en/models/taigun.html",
@@ -1556,7 +1556,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "renault-kiger",
     segment: "SUV",
     bodyStyle: "Sub-4m Compact SUV",
-    imageUrl: "/images/cars/renault-kiger.svg",
+    imageUrl: "/images/cars/renault-kiger.webp",
     summary:
       "Value-driven compact SUV offering a 405L boot, 205 mm ground clearance, and 4-star GNCAP adult rating.",
     sourceUrl: "https://www.renault.co.in/cars/renault-kiger.html",
@@ -1642,7 +1642,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "nissan-magnite",
     segment: "SUV",
     bodyStyle: "Sub-4m Compact SUV",
-    imageUrl: "/images/cars/nissan-magnite.svg",
+    imageUrl: "/images/cars/nissan-magnite.webp",
     summary:
       "Accessible compact SUV with 6 airbags standard on facelift, 360-degree camera, and 4-star GNCAP rating.",
     sourceUrl: "https://www.nissan.in/vehicles/new/magnite.html",
@@ -1730,7 +1730,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "renault-triber",
     segment: "MUV",
     bodyStyle: "Sub-4m Modular 7-Seater MPV",
-    imageUrl: "/images/cars/renault-triber.svg",
+    imageUrl: "/images/cars/renault-triber.webp",
     summary:
       "India's most affordable modular 7-seater MPV with removable 3rd row yielding 625L boot space and 4-star GNCAP.",
     sourceUrl: "https://www.renault.co.in/cars/renault-triber.html",
@@ -1816,7 +1816,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "maruti-suzuki-ertiga",
     segment: "MUV",
     bodyStyle: "7-Seater Family MPV",
-    imageUrl: "/images/cars/maruti-suzuki-ertiga.svg",
+    imageUrl: "/images/cars/maruti-suzuki-ertiga.webp",
     summary:
       "India's top-selling 7-seater family MPV powered by a 1.5L K15C Smart Hybrid petrol and S-CNG engine.",
     sourceUrl: "https://www.marutisuzuki.com/ertiga",
@@ -1931,7 +1931,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "toyota-rumion",
     segment: "MUV",
     bodyStyle: "7-Seater Family MPV",
-    imageUrl: "/images/cars/toyota-rumion.svg",
+    imageUrl: "/images/cars/toyota-rumion.webp",
     summary:
       "Toyota's practical 7-seater MPV backed by 3-year/1,00,000 km warranty in petrol and factory CNG trims.",
     sourceUrl: "https://www.toyotabharat.com/showroom/rumion/",
@@ -2017,7 +2017,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "maruti-suzuki-xl6",
     segment: "MUV",
     bodyStyle: "6-Seater Premium MPV",
-    imageUrl: "/images/cars/maruti-suzuki-xl6.svg",
+    imageUrl: "/images/cars/maruti-suzuki-xl6.webp",
     summary:
       "Nexa 6-seater MPV with second-row captain chairs, ventilated front seats, and 360-degree camera.",
     sourceUrl: "https://www.nexaexperience.com/xl6",
@@ -2103,7 +2103,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "kia-carens",
     segment: "MUV",
     bodyStyle: "6/7-Seater Recreational Vehicle",
-    imageUrl: "/images/cars/kia-carens.svg",
+    imageUrl: "/images/cars/kia-carens.webp",
     summary:
       "Feature-rich 3-row MPV offering 6 airbags standard, ventilated front seats, sunroof, and turbo-petrol/diesel engines.",
     sourceUrl: "https://www.kia.com/in/our-vehicles/carens/showroom.html",
@@ -2218,7 +2218,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "toyota-innova-crysta",
     segment: "MUV",
     bodyStyle: "Body-on-Frame Diesel MPV",
-    imageUrl: "/images/cars/toyota-innova-crysta.svg",
+    imageUrl: "/images/cars/toyota-innova-crysta.webp",
     summary:
       "Iconic rear-wheel-drive ladder-frame diesel MPV famed for long-distance highway durability.",
     sourceUrl: "https://www.toyotabharat.com/showroom/innova/",
@@ -2304,7 +2304,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "toyota-innova-hycross",
     segment: "MUV",
     bodyStyle: "Monocoque Strong-Hybrid MPV",
-    imageUrl: "/images/cars/toyota-innova-hycross.svg",
+    imageUrl: "/images/cars/toyota-innova-hycross.webp",
     summary:
       "5-star BNCAP monocoque MPV with 23.24 km/l strong-hybrid efficiency, Ottoman seats, and Toyota Safety Sense ADAS.",
     sourceUrl: "https://www.toyotabharat.com/showroom/innova-hycross/",
@@ -2476,7 +2476,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "byd-emax-7",
     segment: "MUV",
     bodyStyle: "All-Electric 6/7-Seater MPV",
-    imageUrl: "/images/cars/byd-emax-7.svg",
+    imageUrl: "/images/cars/byd-emax-7.webp",
     summary:
       "Dedicated electric family MPV with Blade Battery up to 71.8 kWh, 530 km range, and Level 2 ADAS.",
     sourceUrl: "https://www.bydautoindia.com/byd-emax-7",
@@ -2562,7 +2562,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "kia-carnival",
     segment: "MUV",
     bodyStyle: "Full-Size Luxury Limousine MPV",
-    imageUrl: "/images/cars/kia-carnival.svg",
+    imageUrl: "/images/cars/kia-carnival.webp",
     summary:
       "Executive 7-seater luxury MPV with 2.2L diesel 8-speed AT, dual sunroofs, 8 airbags, and Level 2 ADAS.",
     sourceUrl: "https://www.kia.com/in/our-vehicles/carnival/showroom.html",
@@ -2621,7 +2621,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "tata-tigor",
     segment: "SEDAN",
     bodyStyle: "Sub-4m Compact Sedan",
-    imageUrl: "/images/cars/tata-tigor.svg",
+    imageUrl: "/images/cars/tata-tigor.webp",
     summary:
       "4-star GNCAP compact sedan offered in petrol, twin-cylinder iCNG, and all-electric EV avatars.",
     sourceUrl: "https://cars.tatamotors.com/cars/tigor",
@@ -2739,7 +2739,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "hyundai-aura",
     segment: "SEDAN",
     bodyStyle: "Sub-4m Compact Sedan",
-    imageUrl: "/images/cars/hyundai-aura.svg",
+    imageUrl: "/images/cars/hyundai-aura.webp",
     summary:
       "Refined urban compact sedan with 6 airbags standard, factory CNG option, and 402L boot.",
     sourceUrl: "https://www.hyundai.com/in/en/find-a-car/aura/highlights",
@@ -2825,7 +2825,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "maruti-suzuki-dzire",
     segment: "SEDAN",
     bodyStyle: "Sub-4m Compact Sedan",
-    imageUrl: "/images/cars/maruti-suzuki-dzire.svg",
+    imageUrl: "/images/cars/maruti-suzuki-dzire.webp",
     summary:
       "4th-generation compact sedan with 5-star GNCAP & BNCAP rating, Z-Series engine, 6 airbags, and sunroof.",
     sourceUrl: "https://www.marutisuzuki.com/dzire",
@@ -2940,7 +2940,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "honda-amaze",
     segment: "SEDAN",
     bodyStyle: "Sub-4m Compact Sedan",
-    imageUrl: "/images/cars/honda-amaze.svg",
+    imageUrl: "/images/cars/honda-amaze.webp",
     summary:
       "3rd-generation compact sedan with 5-star BNCAP adult rating, smooth CVT option, and Honda Sensing ADAS.",
     sourceUrl: "https://www.hondacarindia.com/honda-amaze",
@@ -3026,7 +3026,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "skoda-slavia",
     segment: "SEDAN",
     bodyStyle: "Mid-Size Sedan",
-    imageUrl: "/images/cars/skoda-slavia.svg",
+    imageUrl: "/images/cars/skoda-slavia.webp",
     summary:
       "5-star GNCAP mid-size sedan combining 179 mm ground clearance, 521L boot, and energetic TSI engines.",
     sourceUrl: "https://www.skoda-auto.co.in/models/slavia/slavia",
@@ -3112,7 +3112,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "volkswagen-virtus",
     segment: "SEDAN",
     bodyStyle: "Mid-Size Sedan",
-    imageUrl: "/images/cars/volkswagen-virtus.svg",
+    imageUrl: "/images/cars/volkswagen-virtus.webp",
     summary:
       "5-star GNCAP German mid-size sedan with GT Plus 1.5L TSI performance, 521L boot, and ventilated seats.",
     sourceUrl: "https://www.volkswagen.co.in/en/models/virtus.html",
@@ -3198,7 +3198,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "hyundai-verna",
     segment: "SEDAN",
     bodyStyle: "Mid-Size Sedan",
-    imageUrl: "/images/cars/hyundai-verna.svg",
+    imageUrl: "/images/cars/hyundai-verna.webp",
     summary:
       "5-star GNCAP & BNCAP sedan offering 158 bhp turbo-petrol power, Level 2 ADAS, and ventilated seats.",
     sourceUrl: "https://www.hyundai.com/in/en/find-a-car/verna/highlights",
@@ -3284,7 +3284,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "honda-city",
     segment: "SEDAN",
     bodyStyle: "Mid-Size Sedan",
-    imageUrl: "/images/cars/honda-city.svg",
+    imageUrl: "/images/cars/honda-city.webp",
     summary:
       "Executive mid-size sedan available in refined i-VTEC petrol and 27.26 km/l e:HEV Strong Hybrid with ADAS.",
     sourceUrl: "https://www.hondacarindia.com/honda-city-5th-generation",
@@ -3373,7 +3373,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "toyota-camry",
     segment: "SEDAN",
     bodyStyle: "D-Segment Luxury Hybrid Sedan",
-    imageUrl: "/images/cars/toyota-camry.svg",
+    imageUrl: "/images/cars/toyota-camry.webp",
     summary:
       "Executive D-segment sedan pairing a 2.5L self-charging strong hybrid with plush rear comfort and Toyota Safety Sense.",
     sourceUrl: "https://www.toyotabharat.com/showroom/camry/",
@@ -3430,7 +3430,7 @@ export const MODELS_SEED: ModelSeedInput[] = [
     slug: "byd-seal",
     segment: "SEDAN",
     bodyStyle: "Performance Electric Sedan",
-    imageUrl: "/images/cars/byd-seal.svg",
+    imageUrl: "/images/cars/byd-seal.webp",
     summary:
       "5-star Euro NCAP electric sports sedan featuring Cell-to-Body Blade Battery, up to 650 km range, and 523 bhp AWD.",
     sourceUrl: "https://www.bydautoindia.com/byd-seal",

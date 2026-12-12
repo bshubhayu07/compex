@@ -13,6 +13,7 @@ import {
   Scale,
 } from "lucide-react";
 import { useCompareTray } from "@/components/CompareProvider";
+import { IMAGE_CREDITS_BY_MODEL_SLUG } from "@/data/image-credits";
 import { formatInrFull, formatInrLakhs, formatVerifiedDate } from "@/lib/format";
 import {
   FEATURE_GROUPS,
@@ -87,6 +88,7 @@ export function CarDetailClient({ car }: CarDetailProps) {
   const { items, isSelected, addOrToggleItem } = useCompareTray();
 
   const activeVariant = car.variants.find((v) => v.slug === selectedSlug) ?? defaultVariant;
+  const imageCredit = IMAGE_CREDITS_BY_MODEL_SLUG[car.slug];
 
   if (!activeVariant) return null;
 
@@ -135,12 +137,36 @@ export function CarDetailClient({ car }: CarDetailProps) {
             <Image
               src={car.imageUrl}
               alt={`${car.brand.name} ${car.name} ${car.bodyStyle}`}
-              width={520}
-              height={300}
+              width={640}
+              height={400}
               priority
-              className="h-auto w-full object-cover"
+              className="aspect-[16/10] w-full object-cover"
             />
           </div>
+          {imageCredit && (
+            <p className="mt-2 text-[11px] text-slate-500 dark:text-slate-400">
+              Photo:{" "}
+              {imageCredit.sourceUrl ? (
+                <a
+                  href={imageCredit.sourceUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline hover:text-blue-700 dark:hover:text-blue-400"
+                >
+                  {imageCredit.author} ({imageCredit.license})
+                </a>
+              ) : (
+                <span>{imageCredit.attribution}</span>
+              )}{" "}
+              ·{" "}
+              <Link
+                href="/credits"
+                className="underline hover:text-blue-700 dark:hover:text-blue-400"
+              >
+                All credits
+              </Link>
+            </p>
+          )}
           <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600 dark:text-slate-400">
             <span className="inline-flex items-center gap-1">
               <CalendarCheck className="h-3.5 w-3.5" aria-hidden="true" />

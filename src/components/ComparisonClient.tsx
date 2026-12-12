@@ -329,9 +329,9 @@ export function ComparisonClient({ matrix, missingSlugs, allVariants }: Comparis
                       <Image
                         src={variant.imageUrl}
                         alt={`${variant.brandName} ${variant.modelName}`}
-                        width={520}
-                        height={300}
-                        className="h-28 w-full object-cover"
+                        width={640}
+                        height={400}
+                        className="aspect-[16/10] w-full object-cover"
                       />
                     </Link>
 
