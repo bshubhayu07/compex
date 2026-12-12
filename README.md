@@ -6,22 +6,7 @@ Production-quality, mobile-first Next.js web application for comparing Indian-ma
 
 ---
 
-## One-Click Deployment (Zero Manual Setup)
-
-### 1. Deploy to Vercel (1-Click)
-
-[![Deploy with Vercel](https://vercel.com/button)](https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2Fbshubhayu07%2Fcompex&project-name=carcompare-india&repository-name=compex)
-
-- Works out of the box with **zero manual setup** (`vercel.json` runs `scripts/vercel-build.mjs`, which automatically initializes the schema, seeds all 36 cars / 78 variants, and builds the app).
-- Optional: set `DATABASE_URL` to a Neon/Supabase PostgreSQL connection string (`postgresql://...?sslmode=require`) and `vercel-build.mjs` automatically switches Prisma to PostgreSQL.
-
-### 2. Deploy to Render (1-Click Docker + Managed Postgres)
-
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/bshubhayu07/compex)
-
-- Uses [render.yaml](render.yaml) and [Dockerfile](Dockerfile) to automatically provision a PostgreSQL database and self-seeding container.
-
-### 3. Run Locally or on Any VPS with Docker (1 Command)
+### 1. Run Locally or on Any VPS with Docker (1 Command)
 
 **Option A — Docker Compose (App + PostgreSQL 16):**
 
