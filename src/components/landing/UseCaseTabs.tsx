@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
 import type { LandingPageUseCaseItem } from "@/lib/car-queries";
@@ -145,6 +146,15 @@ export function UseCaseTabs({ useCases }: UseCaseTabsProps) {
                 className="flex flex-col justify-between rounded-2xl border border-slate-200 bg-slate-50/70 p-4 dark:border-slate-800 dark:bg-slate-950/60"
               >
                 <div>
+                  <div className="mb-3 overflow-hidden rounded-xl bg-slate-950">
+                    <Image
+                      src={item.imageUrl}
+                      alt={`${item.brandName} ${item.modelName}`}
+                      width={520}
+                      height={300}
+                      className="h-28 w-full object-cover"
+                    />
+                  </div>
                   <div className="flex items-center justify-between gap-2">
                     <span className="rounded bg-white px-2 py-0.5 text-[11px] font-bold uppercase text-slate-700 dark:bg-slate-900 dark:text-slate-300">
                       {SEGMENT_LABELS[item.segment]}

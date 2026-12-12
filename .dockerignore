@@ -1,0 +1,12 @@
+.next
+node_modules
+.git
+.env
+.env.*
+!.env.example
+prisma/*.db
+prisma/*.db-journal
+coverage
+playwright-report
+test-results
+npm-debug.log*

@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Award, CheckCircle2, ExternalLink } from "lucide-react";
 import type { ComparisonMatrixResult } from "@/lib/compare";
@@ -54,7 +55,20 @@ export function HeroCompareMockup({ matrix }: HeroCompareMockupProps) {
               </th>
               {matrix.variants.map((v) => (
                 <th key={v.slug} className="px-3.5 py-3 align-top">
-                  <div className="space-y-1">
+                  <div className="space-y-1.5">
+                    <Link
+                      href={`/cars/${v.modelSlug}`}
+                      className="block overflow-hidden rounded-xl bg-slate-950"
+                    >
+                      <Image
+                        src={v.imageUrl}
+                        alt={`${v.brandName} ${v.modelName}`}
+                        width={520}
+                        height={300}
+                        priority
+                        className="h-16 w-full object-cover"
+                      />
+                    </Link>
                     <Link
                       href={`/cars/${v.modelSlug}`}
                       className="block font-bold text-slate-900 hover:text-blue-700 dark:text-white dark:hover:text-blue-400"

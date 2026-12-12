@@ -2,6 +2,7 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
+const isDocker = process.env.DOCKER_BUILD === "1";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -46,6 +47,7 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  ...(isDocker ? { output: "standalone" } : {}),
   serverExternalPackages: ["@prisma/client", "prisma"],
   outputFileTracingIncludes: {
     "/**/*": ["./prisma/dev.db"],
