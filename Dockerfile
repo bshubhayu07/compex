@@ -31,13 +31,16 @@ ENV PORT=3000
 ENV HOSTNAME="0.0.0.0"
 
 # Install Prisma CLI & tsx globally for zero-config runtime db push + idempotent seed
-RUN npm install -g prisma@6.12.0 tsx@4.23.15 && npm cache clean --force
+RUN npm install -g prisma@6.12.0 tsx@4.23.15 \
+  && prisma --version \
+  && npm cache clean --force
 
 RUN groupadd --system --gid 1001 nodejs && useradd --system --uid 1001 --gid nodejs nextjs
 
 COPY --from=builder /app/public ./public
 COPY --from=builder /app/.next/standalone ./
 COPY --from=builder /app/.next/static ./.next/static
+COPY --from=builder /app/node_modules/@prisma/client ./node_modules/@prisma/client
 COPY --from=builder /app/prisma ./prisma
 COPY --from=builder /app/src/data ./src/data
 COPY --from=builder /app/src/lib/types.ts ./src/lib/types.ts
@@ -47,7 +50,7 @@ COPY --from=builder /app/docker-entrypoint.sh ./docker-entrypoint.sh
 RUN sed -i 's/\r$//' /app/docker-entrypoint.sh \
   && chmod +x /app/docker-entrypoint.sh \
   && mkdir -p /app/data /app/.next \
-  && chown -R nextjs:nodejs /app
+  && chown -R nextjs:nodejs /app /usr/local/lib/node_modules/prisma /usr/local/lib/node_modules/tsx
 
 USER nextjs
 
