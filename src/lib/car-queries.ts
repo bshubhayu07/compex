@@ -393,3 +393,155 @@ export async function getComparisonByVariantSlugs(
     missingSlugs,
   };
 }
+
+export interface LandingPageUseCaseItem {
+  slug: string;
+  brandName: string;
+  modelName: string;
+  variantName: string;
+  segment: Segment;
+  exShowroomInr: number;
+  fuelType: FuelType;
+  mileageDisplay: string;
+  safetyStars: number | null;
+  imageUrl: string;
+}
+
+export async function getLandingPageData() {
+  const heroSlugs = [
+    "tata-nexon-creative-plus-petrol-mt",
+    "hyundai-creta-sxo-turbo-dct",
+    "maruti-grand-vitara-alpha-plus-hybrid",
+  ];
+
+  const useCaseSlugGroups = {
+    firstTime: ["maruti-dzire-vxi-mt", "honda-amaze-vx-mt", "tata-nexon-creative-plus-petrol-mt"],
+    familySuv: [
+      "hyundai-creta-sxo-turbo-dct",
+      "kia-seltos-gtx-plus-turbo-dct",
+      "mahindra-xuv700-ax7l-diesel-at-awd",
+      "honda-elevate-zx-cvt",
+    ],
+    hybridSavings: [
+      "maruti-grand-vitara-alpha-plus-hybrid",
+      "toyota-innova-hycross-zxo-hybrid",
+      "honda-city-ehev-zx-hybrid",
+      "toyota-camry-elegance-hybrid",
+    ],
+    underTenLakh: [
+      "tata-tigor-xz-plus-petrol-mt",
+      "renault-triber-rxz-amt",
+      "nissan-magnite-n-connecta-mt",
+      "maruti-brezza-vxi-petrol-mt",
+    ],
+  };
+
+  const allUseCaseSlugs = Array.from(new Set(Object.values(useCaseSlugGroups).flat()));
+
+  const [
+    brandsRaw,
+    modelsRaw,
+    variantCount,
+    featureCount,
+    latestVariant,
+    heroComparison,
+    allVariantsRaw,
+    useCaseVariantsRaw,
+  ] = await Promise.all([
+    prisma.brand.findMany({
+      orderBy: { name: "asc" },
+      include: {
+        _count: { select: { models: true } },
+        models: { select: { segment: true } },
+      },
+    }),
+    prisma.carModel.findMany({ select: { segment: true } }),
+    prisma.variant.count(),
+    prisma.feature.count(),
+    prisma.variant.aggregate({ _max: { lastVerifiedAt: true } }),
+    getComparisonByVariantSlugs(heroSlugs),
+    prisma.variant.findMany({
+      orderBy: [{ model: { brand: { name: "asc" } } }, { exShowroomInr: "asc" }],
+      select: {
+        slug: true,
+        name: true,
+        exShowroomInr: true,
+        fuelType: true,
+        model: {
+          select: {
+            name: true,
+            segment: true,
+            brand: { select: { name: true } },
+          },
+        },
+      },
+    }),
+    prisma.variant.findMany({
+      where: { slug: { in: allUseCaseSlugs } },
+      include: {
+        model: { include: { brand: true } },
+        featureValues: {
+          where: { feature: { key: "mileage_or_range" } },
+          include: { feature: { select: { key: true } } },
+        },
+      },
+    }),
+  ]);
+
+  const segmentCounts: Record<Segment, number> = { SUV: 0, MUV: 0, SEDAN: 0 };
+  for (const m of modelsRaw) {
+    if (m.segment === "SUV" || m.segment === "MUV" || m.segment === "SEDAN") {
+      segmentCounts[m.segment]++;
+    }
+  }
+
+  const useCaseBySlug = new Map<string, LandingPageUseCaseItem>();
+  for (const v of useCaseVariantsRaw) {
+    useCaseBySlug.set(v.slug, {
+      slug: v.slug,
+      brandName: v.model.brand.name,
+      modelName: v.model.name,
+      variantName: v.name,
+      segment: v.model.segment as Segment,
+      exShowroomInr: v.exShowroomInr,
+      fuelType: v.fuelType as FuelType,
+      mileageDisplay: v.featureValues[0]?.displayValue ?? "Not available",
+      safetyStars: v.safetyStars,
+      imageUrl: v.model.imageUrl,
+    });
+  }
+
+  const pickUseCase = (slugs: string[]) =>
+    slugs.map((s) => useCaseBySlug.get(s)).filter((x): x is LandingPageUseCaseItem => Boolean(x));
+
+  return {
+    stats: {
+      modelCount: modelsRaw.length,
+      variantCount,
+      brandCount: brandsRaw.length,
+      featureCount,
+      lastVerifiedAt: (latestVariant._max.lastVerifiedAt ?? new Date("2026-12-12")).toISOString(),
+      segmentCounts,
+    },
+    brands: brandsRaw.map((b) => ({
+      name: b.name,
+      slug: b.slug,
+      country: b.country,
+      modelCount: b._count.models,
+      segments: Array.from(new Set(b.models.map((m) => m.segment as Segment))),
+    })),
+    heroMatrix: heroComparison.matrix,
+    allVariants: allVariantsRaw.map((v) => ({
+      slug: v.slug,
+      label: `${v.model.brand.name} ${v.model.name} — ${v.name}`,
+      segment: v.model.segment as Segment,
+      priceInr: v.exShowroomInr,
+    })),
+    useCases: {
+      firstTime: pickUseCase(useCaseSlugGroups.firstTime),
+      familySuv: pickUseCase(useCaseSlugGroups.familySuv),
+      hybridSavings: pickUseCase(useCaseSlugGroups.hybridSavings),
+      underTenLakh: pickUseCase(useCaseSlugGroups.underTenLakh),
+    },
+  };
+}

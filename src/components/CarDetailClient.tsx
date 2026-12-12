@@ -110,7 +110,7 @@ export function CarDetailClient({ car }: CarDetailProps) {
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:px-6 sm:py-8">
       <div className="flex items-center justify-between gap-4">
         <Link
-          href={`/?segment=${car.segment}`}
+          href={`/browse?segment=${car.segment}`}
           className="inline-flex items-center gap-1.5 text-sm font-semibold text-blue-700 hover:underline dark:text-blue-400"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />

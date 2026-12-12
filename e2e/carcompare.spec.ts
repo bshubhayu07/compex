@@ -5,7 +5,7 @@ test.describe("CarCompare India E2E Flows", () => {
     page,
     browser,
   }) => {
-    await page.goto("/");
+    await page.goto("/browse");
 
     // 1. Verify initial catalog and disclaimer
     await expect(

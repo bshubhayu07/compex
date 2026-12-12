@@ -107,7 +107,7 @@ export function CarCatalogClient({
         const data = (await res.json()) as { items: CatalogItem[] };
         setItems(data.items);
 
-        const nextUrl = qs ? `/?${qs}` : "/";
+        const nextUrl = qs ? `/browse?${qs}` : "/browse";
         window.history.replaceState(null, "", nextUrl);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
