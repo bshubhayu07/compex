@@ -1,0 +1,92 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Brand {
+  id         String     @id @default(cuid())
+  name       String     @unique
+  slug       String     @unique
+  country    String
+  websiteUrl String
+  models     CarModel[]
+  createdAt  DateTime   @default(now())
+  updatedAt  DateTime   @updatedAt
+}
+
+model CarModel {
+  id             String    @id @default(cuid())
+  brandId        String
+  brand          Brand     @relation(fields: [brandId], references: [id], onDelete: Cascade)
+  name           String
+  slug           String    @unique
+  segment        String
+  bodyStyle      String
+  imageUrl       String
+  summary        String
+  sourceUrl      String
+  lastVerifiedAt DateTime
+  variants       Variant[]
+  createdAt      DateTime  @default(now())
+  updatedAt      DateTime  @updatedAt
+
+  @@index([segment])
+  @@index([brandId])
+}
+
+model Variant {
+  id             String         @id @default(cuid())
+  modelId        String
+  model          CarModel       @relation(fields: [modelId], references: [id], onDelete: Cascade)
+  name           String
+  slug           String         @unique
+  exShowroomInr  Int
+  onRoadDelhiInr Int
+  fuelType       String
+  transmission   String
+  mileageNumeric Float?
+  safetyStars    Int?
+  isFlagship     Boolean        @default(false)
+  sourceUrl      String
+  lastVerifiedAt DateTime
+  featureValues  FeatureValue[]
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+
+  @@index([modelId])
+  @@index([fuelType])
+  @@index([exShowroomInr])
+}
+
+model Feature {
+  id              String         @id @default(cuid())
+  key             String         @unique
+  label           String
+  group           String
+  unit            String?
+  dataType        String
+  betterDirection String
+  displayOrder    Int
+  description     String?
+  values          FeatureValue[]
+
+  @@index([group, displayOrder])
+}
+
+model FeatureValue {
+  id           String   @id @default(cuid())
+  variantId    String
+  variant      Variant  @relation(fields: [variantId], references: [id], onDelete: Cascade)
+  featureId    String
+  feature      Feature  @relation(fields: [featureId], references: [id], onDelete: Cascade)
+  displayValue String
+  numericValue Float?
+  booleanValue Boolean?
+
+  @@unique([variantId, featureId])
+  @@index([featureId])
+}

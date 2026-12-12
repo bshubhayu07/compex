@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 300" width="520" height="300" role="img" aria-label="Ertiga 7-Seater Family MPV">
+  <defs>
+    <linearGradient id="bg-maruti-suzuki-ertiga" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0f172a" />
+      <stop offset="100%" stop-color="#090d16" />
+    </linearGradient>
+    <linearGradient id="body-maruti-suzuki-ertiga" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#3b82f6" />
+      <stop offset="55%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#1e293b" />
+    </linearGradient>
+    <radialGradient id="floor-maruti-suzuki-ertiga" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.28" />
+      <stop offset="100%" stop-color="#0f172a" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="520" height="300" rx="18" fill="url(#bg-maruti-suzuki-ertiga)" />
+  <ellipse cx="260" cy="236" rx="190" ry="26" fill="url(#floor-maruti-suzuki-ertiga)" />
+  <line x1="56" y1="234" x2="464" y2="234" stroke="#334155" stroke-width="1.5" stroke-opacity="0.65" />
+  <rect x="24" y="22" width="84" height="26" rx="13" fill="#1d4ed8" fill-opacity="0.32" stroke="#3b82f6" stroke-opacity="0.55" />
+  <text x="66" y="39" text-anchor="middle" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" letter-spacing="0.8">MUV / MPV</text>
+  <text x="496" y="40" text-anchor="end" fill="#94a3b8" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="600">7-Seater Family MPV</text>
+  <path d="M 86 214 L 100 166 L 154 152 L 194 106 L 398 106 L 426 146 L 436 184 L 436 214 Z" fill="url(#body-maruti-suzuki-ertiga)" stroke="#e2e8f0" stroke-opacity="0.28" stroke-width="2" stroke-linejoin="round" />
+  <path d="M 168 150 L 200 114 L 388 114 L 410 148 Z" fill="#0f172a" fill-opacity="0.72" stroke="#94a3b8" stroke-opacity="0.35" stroke-width="1.5" />
+  <circle cx="158" cy="216" r="28" fill="#090d16" stroke="#cbd5e1" stroke-width="3" />
+  <circle cx="158" cy="216" r="14" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+  <circle cx="376" cy="216" r="28" fill="#090d16" stroke="#cbd5e1" stroke-width="3" />
+  <circle cx="376" cy="216" r="14" fill="#1e293b" stroke="#3b82f6" stroke-width="2" />
+  <text x="26" y="276" fill="#f8fafc" font-family="system-ui, -apple-system, sans-serif" font-size="20" font-weight="700">Ertiga</text>
+</svg>
