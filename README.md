@@ -9,7 +9,7 @@ Production-quality, mobile-first Next.js web application for comparing Indian-ma
 ## Features
 
 - **Landing Page (`/`), Browse (`/browse`), Compare (`/compare`), Detail (`/cars/[slug]`), Credits (`/credits`):** Product landing page with live comparison hero, interactive comparison preview, 4-step workflow, feature bento grid, buyer use-case tabs, dataset stats, FAQ accordion, and 3-state theme toggle (System / Light / Dark).
-- **3 Segments & 13 Brands:** **36** Indian-market models (**16** SUV, **10** MUV/MPV, **10** Sedan) and **78** variants across Maruti Suzuki, Hyundai, Kia, Tata, Mahindra, Toyota, Honda, MG, Skoda, Volkswagen, Renault, Nissan, and BYD.
+- **3 Segments & 13 Brands:** **44** Indian-market models (**23** SUV, **11** MUV/MPV, **10** Sedan) and **143** variants across Maruti Suzuki, Hyundai, Kia, Tata, Mahindra, Toyota, Honda, MG, Skoda, Volkswagen, Renault, Nissan, and BYD.
 - **Data-Driven Comparison Engine:** **31** comparable attributes grouped into Pricing, Engine & Performance, Efficiency & Fuel, Dimensions & Capacity, Safety & Driver Assistance, Comfort & Tech, and Ownership & Warranty.
 - **Side-by-Side Compare (2–4 Cars):** Green best-value row highlights (`Lowest`, `Best`, `Equipped`), sticky spec-section chips, cross-segment comparisons, `"Differences only"` toggle, and shareable URLs (`/compare?variants=...`).
 - **Image Credits:** Car photographs are locally hosted WebP assets sourced under permissive licenses; full attributions and source links are listed on [/credits](/credits).
