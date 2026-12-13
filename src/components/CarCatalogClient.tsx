@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { RotateCcw, Search, SlidersHorizontal, Sparkles } from "lucide-react";
 import { CarCard } from "@/components/CarCard";
+import { withBasePath } from "@/lib/asset-path";
 import type { CatalogFilterMetadata, CatalogItem } from "@/lib/car-queries";
 import { formatInrLakhs } from "@/lib/format";
+import { listStaticCatalogCars } from "@/lib/static-catalog";
 import {
   FUEL_TYPES,
   FUEL_TYPE_LABELS,
@@ -14,7 +17,9 @@ import {
   type FuelType,
   type Segment,
 } from "@/lib/types";
-import type { SortOption } from "@/lib/validation";
+import { carQuerySchema, type SortOption } from "@/lib/validation";
+
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 interface CarCatalogClientProps {
   initialItems: CatalogItem[];
@@ -51,35 +56,106 @@ export function CarCatalogClient({
   metadata,
   initialFilters,
 }: CarCatalogClientProps) {
+  const searchParams = useSearchParams();
   const minBoundLakhs = Math.floor(metadata.minPriceInr / 100_000);
   const maxBoundLakhs = Math.ceil(metadata.maxPriceInr / 100_000);
 
-  const [items, setItems] = useState<CatalogItem[]>(initialItems);
-  const [segment, setSegment] = useState<Segment | "">(initialFilters.segment ?? "");
-  const [brand, setBrand] = useState<string>(initialFilters.brand ?? "");
-  const [fuelType, setFuelType] = useState<FuelType | "">(initialFilters.fuelType ?? "");
+  const urlParsed = (() => {
+    const raw: Record<string, string> = {};
+    for (const key of [
+      "segment",
+      "brand",
+      "fuelType",
+      "minPrice",
+      "maxPrice",
+      "q",
+      "sort",
+      "view",
+    ]) {
+      const val = searchParams.get(key);
+      if (val !== null) raw[key] = val;
+    }
+    const parsed = carQuerySchema.safeParse(raw);
+    return parsed.success ? parsed.data : initialFilters;
+  })();
+
+  const hasUrlOverrides =
+    urlParsed.segment !== initialFilters.segment ||
+    urlParsed.brand !== initialFilters.brand ||
+    urlParsed.fuelType !== initialFilters.fuelType ||
+    urlParsed.minPrice !== initialFilters.minPrice ||
+    urlParsed.maxPrice !== initialFilters.maxPrice ||
+    urlParsed.q !== initialFilters.q ||
+    urlParsed.sort !== initialFilters.sort ||
+    urlParsed.view !== initialFilters.view;
+
+  const [serverItems, setServerItems] = useState<CatalogItem[]>(initialItems);
+  const [segment, setSegment] = useState<Segment | "">(urlParsed.segment ?? "");
+  const [brand, setBrand] = useState<string>(urlParsed.brand ?? "");
+  const [fuelType, setFuelType] = useState<FuelType | "">(urlParsed.fuelType ?? "");
   const [minLakhs, setMinLakhs] = useState<number>(
-    initialFilters.minPrice !== undefined
-      ? Math.floor(initialFilters.minPrice / 100_000)
-      : minBoundLakhs
+    urlParsed.minPrice !== undefined ? Math.floor(urlParsed.minPrice / 100_000) : minBoundLakhs
   );
   const [maxLakhs, setMaxLakhs] = useState<number>(
-    initialFilters.maxPrice !== undefined
-      ? Math.ceil(initialFilters.maxPrice / 100_000)
-      : maxBoundLakhs
+    urlParsed.maxPrice !== undefined ? Math.ceil(urlParsed.maxPrice / 100_000) : maxBoundLakhs
   );
-  const [query, setQuery] = useState<string>(initialFilters.q ?? "");
-  const [sort, setSort] = useState<SortOption>(initialFilters.sort);
-  const [view, setView] = useState<"models" | "variants">(initialFilters.view);
+  const [query, setQuery] = useState<string>(urlParsed.q ?? "");
+  const [sort, setSort] = useState<SortOption>(urlParsed.sort);
+  const [view, setView] = useState<"models" | "variants">(urlParsed.view);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [showMobileFilters, setShowMobileFilters] = useState(false);
 
-  const isFirstRender = useRef(true);
+  const staticItems = useMemo(() => {
+    if (!IS_STATIC_EXPORT) return initialItems;
+    return listStaticCatalogCars({
+      segment: segment || undefined,
+      brand: brand || undefined,
+      fuelType: fuelType || undefined,
+      minPrice: minLakhs > minBoundLakhs ? minLakhs * 100_000 : undefined,
+      maxPrice: maxLakhs < maxBoundLakhs ? maxLakhs * 100_000 : undefined,
+      q: query.trim() || undefined,
+      sort,
+      view,
+    });
+  }, [
+    initialItems,
+    segment,
+    brand,
+    fuelType,
+    minLakhs,
+    maxLakhs,
+    query,
+    sort,
+    view,
+    minBoundLakhs,
+    maxBoundLakhs,
+  ]);
+
+  const items = IS_STATIC_EXPORT ? staticItems : serverItems;
+
+  const isFirstRender = useRef(!hasUrlOverrides || IS_STATIC_EXPORT);
 
   useEffect(() => {
     if (isFirstRender.current) {
       isFirstRender.current = false;
+      return;
+    }
+
+    const sp = new URLSearchParams();
+    if (segment) sp.set("segment", segment);
+    if (brand) sp.set("brand", brand);
+    if (fuelType) sp.set("fuelType", fuelType);
+    if (minLakhs > minBoundLakhs) sp.set("minPrice", String(minLakhs * 100_000));
+    if (maxLakhs < maxBoundLakhs) sp.set("maxPrice", String(maxLakhs * 100_000));
+    if (query.trim()) sp.set("q", query.trim());
+    if (sort !== "price_asc") sp.set("sort", sort);
+    if (view !== "models") sp.set("view", view);
+    const qs = sp.toString();
+    const nextUrl = withBasePath(qs ? `/browse?${qs}` : "/browse");
+
+    if (IS_STATIC_EXPORT) {
+      window.history.replaceState(null, "", nextUrl);
       return;
     }
 
@@ -88,26 +164,13 @@ export function CarCatalogClient({
       setLoading(true);
       setErrorMsg(null);
       try {
-        const sp = new URLSearchParams();
-        if (segment) sp.set("segment", segment);
-        if (brand) sp.set("brand", brand);
-        if (fuelType) sp.set("fuelType", fuelType);
-        if (minLakhs > minBoundLakhs) sp.set("minPrice", String(minLakhs * 100_000));
-        if (maxLakhs < maxBoundLakhs) sp.set("maxPrice", String(maxLakhs * 100_000));
-        if (query.trim()) sp.set("q", query.trim());
-        if (sort !== "price_asc") sp.set("sort", sort);
-        if (view !== "models") sp.set("view", view);
-
-        const qs = sp.toString();
         const url = qs ? `/api/cars?${qs}` : "/api/cars";
         const res = await fetch(url, { signal: controller.signal });
         if (!res.ok) {
           throw new Error(`HTTP ${res.status}`);
         }
         const data = (await res.json()) as { items: CatalogItem[] };
-        setItems(data.items);
-
-        const nextUrl = qs ? `/browse?${qs}` : "/browse";
+        setServerItems(data.items);
         window.history.replaceState(null, "", nextUrl);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {

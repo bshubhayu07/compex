@@ -1,13 +1,15 @@
 import type { MetadataRoute } from "next";
-import { prisma } from "@/lib/prisma";
+import { MODELS_SEED } from "@/data/cars-seed-data";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
-export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
+export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000").replace(/\/+$/, "");
-  const models = await prisma.carModel.findMany({
-    select: { slug: true, updatedAt: true },
-  });
+  const suffix = process.env.STATIC_EXPORT === "1" ? "/" : "";
+  const models = MODELS_SEED.map((m) => ({
+    slug: m.slug,
+    updatedAt: new Date(`${m.lastVerifiedAt}T00:00:00.000Z`),
+  }));
 
   const staticRoutes: MetadataRoute.Sitemap = [
     {
@@ -17,37 +19,37 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 1.0,
     },
     {
-      url: `${baseUrl}/browse`,
+      url: `${baseUrl}/browse${suffix}`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/compare`,
+      url: `${baseUrl}/compare${suffix}`,
       lastModified: new Date(),
       changeFrequency: "weekly",
       priority: 0.9,
     },
     {
-      url: `${baseUrl}/credits`,
+      url: `${baseUrl}/credits${suffix}`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.4,
     },
     {
-      url: `${baseUrl}/privacy`,
+      url: `${baseUrl}/privacy${suffix}`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/terms`,
+      url: `${baseUrl}/terms${suffix}`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.3,
     },
     {
-      url: `${baseUrl}/accessibility`,
+      url: `${baseUrl}/accessibility${suffix}`,
       lastModified: new Date(),
       changeFrequency: "monthly",
       priority: 0.3,
@@ -55,7 +57,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   ];
 
   const modelRoutes: MetadataRoute.Sitemap = models.map((m) => ({
-    url: `${baseUrl}/cars/${m.slug}`,
+    url: `${baseUrl}/cars/${m.slug}${suffix}`,
     lastModified: m.updatedAt,
     changeFrequency: "weekly",
     priority: 0.8,

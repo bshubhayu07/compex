@@ -3,6 +3,10 @@ import type { NextConfig } from "next";
 
 const isDev = process.env.NODE_ENV === "development";
 const isDocker = process.env.DOCKER_BUILD === "1";
+const isStaticExport = process.env.STATIC_EXPORT === "1";
+const basePath = isStaticExport
+  ? (process.env.NEXT_PUBLIC_BASE_PATH ?? "").replace(/\/+$/, "")
+  : "";
 
 const contentSecurityPolicy = [
   "default-src 'self'",
@@ -47,11 +51,33 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
-  ...(isDocker ? { output: "standalone" } : {}),
-  serverExternalPackages: ["@prisma/client", "prisma"],
-  outputFileTracingIncludes: {
-    "/**/*": ["./prisma/dev.db"],
-  },
+  ...(isStaticExport
+    ? {
+        output: "export" as const,
+        trailingSlash: true,
+        images: { unoptimized: true },
+        typescript: { ignoreBuildErrors: true },
+        ...(basePath ? { basePath } : {}),
+      }
+    : isDocker
+      ? { output: "standalone" as const }
+      : {}),
+  ...(!isStaticExport
+    ? {
+        serverExternalPackages: ["@prisma/client", "prisma"],
+        outputFileTracingIncludes: {
+          "/**/*": ["./prisma/dev.db"],
+        },
+        async headers() {
+          return [
+            {
+              source: "/(.*)",
+              headers: securityHeaders,
+            },
+          ];
+        },
+      }
+    : {}),
   turbopack: {
     root: path.resolve(__dirname),
     rules: {
@@ -60,14 +86,6 @@ const nextConfig: NextConfig = {
         as: "*.css",
       },
     },
-  },
-  async headers() {
-    return [
-      {
-        source: "/(.*)",
-        headers: securityHeaders,
-      },
-    ];
   },
 };
 

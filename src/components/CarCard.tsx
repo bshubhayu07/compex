@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Check, Fuel, Gauge, Plus, ShieldCheck, Zap } from "lucide-react";
 import { useCompareTray } from "@/components/CompareProvider";
+import { withBasePath } from "@/lib/asset-path";
 import type { CatalogItem } from "@/lib/car-queries";
 import { formatInrLakhs } from "@/lib/format";
 import { FUEL_TYPE_LABELS, SEGMENT_LABELS } from "@/lib/types";
@@ -42,7 +43,7 @@ export function CarCard({ item, showVariantBadge = false, priority = false }: Ca
         className="relative block overflow-hidden bg-slate-950"
       >
         <Image
-          src={item.model.imageUrl}
+          src={withBasePath(item.model.imageUrl)}
           alt={`${item.model.brand.name} ${item.model.name} ${item.model.bodyStyle}`}
           width={640}
           height={400}

@@ -1,14 +1,18 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { CarDetailClient } from "@/components/CarDetailClient";
+import { MODELS_SEED } from "@/data/cars-seed-data";
 import { getCarDetailBySlug } from "@/lib/car-queries";
 import { formatInrLakhs } from "@/lib/format";
+import { getStaticCarDetailBySlug } from "@/lib/static-catalog";
 import { slugSchema } from "@/lib/validation";
-
-export const dynamic = "force-dynamic";
 
 interface CarDetailPageProps {
   params: Promise<{ slug: string }>;
+}
+
+export function generateStaticParams() {
+  return MODELS_SEED.map((model) => ({ slug: model.slug }));
 }
 
 export async function generateMetadata({ params }: CarDetailPageProps): Promise<Metadata> {
@@ -17,7 +21,10 @@ export async function generateMetadata({ params }: CarDetailPageProps): Promise<
   if (!parsed.success) {
     return { title: "Car Not Found" };
   }
-  const car = await getCarDetailBySlug(parsed.data);
+  const car =
+    process.env.STATIC_EXPORT === "1"
+      ? getStaticCarDetailBySlug(parsed.data)
+      : await getCarDetailBySlug(parsed.data);
   if (!car) {
     return { title: "Car Not Found" };
   }
@@ -35,7 +42,10 @@ export default async function CarDetailPage({ params }: CarDetailPageProps) {
     notFound();
   }
 
-  const car = await getCarDetailBySlug(parsed.data);
+  const car =
+    process.env.STATIC_EXPORT === "1"
+      ? getStaticCarDetailBySlug(parsed.data)
+      : await getCarDetailBySlug(parsed.data);
   if (!car) {
     notFound();
   }

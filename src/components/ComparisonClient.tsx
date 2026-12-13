@@ -1,13 +1,16 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Award, Check, Copy, ExternalLink, Plus, Scale, X } from "lucide-react";
 import type { ComparisonMatrixResult } from "@/lib/compare";
+import { withBasePath } from "@/lib/asset-path";
 import { formatInrLakhs, formatVerifiedDate } from "@/lib/format";
+import { getStaticComparisonByVariantSlugs } from "@/lib/static-catalog";
 import { SEGMENT_LABELS } from "@/lib/types";
+import { parseVariantSlugsSafe } from "@/lib/validation";
 
 export interface VariantPickerOption {
   slug: string;
@@ -45,12 +48,38 @@ const PRESET_LINKS = [
   },
 ];
 
-export function ComparisonClient({ matrix, missingSlugs, allVariants }: ComparisonClientProps) {
+export function ComparisonClient({
+  matrix: initialMatrix,
+  missingSlugs: initialMissingSlugs,
+  allVariants,
+}: ComparisonClientProps) {
   const router = useRouter();
+  const searchParams = useSearchParams();
   const [differencesOnly, setDifferencesOnly] = useState(false);
   const [copied, setCopied] = useState(false);
   const [selectedToAdd, setSelectedToAdd] = useState("");
   const [builderSelection, setBuilderSelection] = useState<string[]>([]);
+
+  const rawVariantsParam = searchParams.get("variants");
+  const { matrix, missingSlugs } = useMemo(() => {
+    if (initialMatrix && !rawVariantsParam) {
+      return { matrix: initialMatrix, missingSlugs: initialMissingSlugs };
+    }
+    const slugs = parseVariantSlugsSafe(rawVariantsParam ?? undefined);
+    if (slugs.length < 2) {
+      return { matrix: null, missingSlugs: slugs };
+    }
+    return getStaticComparisonByVariantSlugs(slugs);
+  }, [initialMatrix, initialMissingSlugs, rawVariantsParam]);
+
+  useEffect(() => {
+    if (matrix && matrix.variants.length >= 2) {
+      const names = matrix.variants.map((v) => `${v.brandName} ${v.modelName}`).join(" vs ");
+      document.title = `Compare ${names} | CarCompare India`;
+    } else {
+      document.title = "Compare Cars Side by Side | CarCompare India";
+    }
+  }, [matrix]);
 
   const activeSlugs = matrix ? matrix.variants.map((v) => v.slug) : [];
   const availableToAdd = allVariants.filter((v) => !activeSlugs.includes(v.slug));
@@ -327,7 +356,7 @@ export function ComparisonClient({ matrix, missingSlugs, allVariants }: Comparis
                       className="block overflow-hidden rounded-xl bg-slate-950"
                     >
                       <Image
-                        src={variant.imageUrl}
+                        src={withBasePath(variant.imageUrl)}
                         alt={`${variant.brandName} ${variant.modelName}`}
                         width={640}
                         height={400}

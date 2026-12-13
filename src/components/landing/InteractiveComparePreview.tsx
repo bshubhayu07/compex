@@ -1,11 +1,14 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, Award, ExternalLink, Plus, X } from "lucide-react";
 import type { ComparisonMatrixResult } from "@/lib/compare";
 import { formatInrLakhs, formatVerifiedDate } from "@/lib/format";
+import { getStaticComparisonByVariantSlugs } from "@/lib/static-catalog";
 import { FEATURE_GROUP_LABELS, type FeatureGroup, type Segment } from "@/lib/types";
+
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 export interface PreviewVariantOption {
   slug: string;
@@ -26,13 +29,21 @@ export function InteractiveComparePreview({
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(
     initialMatrix.variants.map((v) => v.slug)
   );
-  const [matrix, setMatrix] = useState<ComparisonMatrixResult>(initialMatrix);
+  const [serverMatrix, setServerMatrix] = useState<ComparisonMatrixResult>(initialMatrix);
   const [activeGroup, setActiveGroup] = useState<FeatureGroup>("PRICING");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const isFirstRender = useRef(true);
 
+  const staticMatrix = useMemo(() => {
+    if (!IS_STATIC_EXPORT || selectedSlugs.length < 2) return null;
+    return getStaticComparisonByVariantSlugs(selectedSlugs).matrix;
+  }, [selectedSlugs]);
+
+  const matrix = staticMatrix ?? serverMatrix;
+
   useEffect(() => {
+    if (IS_STATIC_EXPORT) return;
     if (isFirstRender.current) {
       isFirstRender.current = false;
       return;
@@ -50,7 +61,7 @@ export function InteractiveComparePreview({
         );
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = (await res.json()) as { matrix: ComparisonMatrixResult };
-        setMatrix(data.matrix);
+        setServerMatrix(data.matrix);
       } catch (err) {
         if ((err as Error).name !== "AbortError") {
           setErrorMsg("Could not refresh preview. Please try another combination.");

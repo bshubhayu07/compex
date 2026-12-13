@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { Award, CheckCircle2, ExternalLink } from "lucide-react";
 import type { ComparisonMatrixResult } from "@/lib/compare";
+import { withBasePath } from "@/lib/asset-path";
 import { formatInrLakhs, formatVerifiedDate } from "@/lib/format";
 
 interface HeroCompareMockupProps {
@@ -61,7 +62,7 @@ export function HeroCompareMockup({ matrix }: HeroCompareMockupProps) {
                       className="block overflow-hidden rounded-xl bg-slate-950"
                     >
                       <Image
-                        src={v.imageUrl}
+                        src={withBasePath(v.imageUrl)}
                         alt={`${v.brandName} ${v.modelName}`}
                         width={640}
                         height={400}

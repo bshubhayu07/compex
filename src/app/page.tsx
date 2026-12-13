@@ -1,6 +1,6 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import Link from "next/link";
-import { redirect } from "next/navigation";
 import {
   ArrowRight,
   CalendarCheck,
@@ -9,6 +9,7 @@ import {
   IndianRupee,
   ShieldCheck,
 } from "lucide-react";
+import { LegacyQueryRedirect } from "@/components/LegacyQueryRedirect";
 import { BrandsAndStats } from "@/components/landing/BrandsAndStats";
 import { FaqAccordion } from "@/components/landing/FaqAccordion";
 import { HeroCompareMockup } from "@/components/landing/HeroCompareMockup";
@@ -17,8 +18,7 @@ import { UseCaseTabs } from "@/components/landing/UseCaseTabs";
 import { WorkflowAndBento } from "@/components/landing/WorkflowAndBento";
 import { getLandingPageData } from "@/lib/car-queries";
 import { formatVerifiedDate } from "@/lib/format";
-
-export const dynamic = "force-dynamic";
+import { getStaticLandingPageData } from "@/lib/static-catalog";
 
 export const metadata: Metadata = {
   title: "Compare Any Car in India, Side by Side | CarCompare India",
@@ -37,27 +37,15 @@ const STACK_ITEMS = [
   "Vitest",
 ];
 
-interface HomePageProps {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}
-
-export default async function HomePage({ searchParams }: HomePageProps) {
-  const rawParams = await searchParams;
-  const legacyKeys = ["segment", "brand", "fuelType", "minPrice", "maxPrice", "q", "sort", "view"];
-  const hasLegacyFilter = legacyKeys.some((k) => rawParams[k] !== undefined);
-  if (hasLegacyFilter) {
-    const sp = new URLSearchParams();
-    for (const [key, val] of Object.entries(rawParams)) {
-      if (typeof val === "string") sp.set(key, val);
-      else if (Array.isArray(val) && typeof val[0] === "string") sp.set(key, val[0]);
-    }
-    redirect(`/browse?${sp.toString()}`);
-  }
-
-  const { stats, brands, heroMatrix, allVariants, useCases } = await getLandingPageData();
+export default async function HomePage() {
+  const { stats, brands, heroMatrix, allVariants, useCases } =
+    process.env.STATIC_EXPORT === "1" ? getStaticLandingPageData() : await getLandingPageData();
 
   return (
     <div className="overflow-x-clip">
+      <Suspense fallback={null}>
+        <LegacyQueryRedirect />
+      </Suspense>
       {/* Section 2: Hero */}
       <section className="relative border-b border-slate-200/80 bg-gradient-to-b from-slate-50 via-white to-white dark:border-slate-800/80 dark:from-slate-950 dark:via-slate-950 dark:to-slate-950">
         <div className="mx-auto grid max-w-7xl grid-cols-1 items-center gap-10 px-4 py-14 sm:px-6 lg:grid-cols-12 lg:gap-12 lg:py-20">

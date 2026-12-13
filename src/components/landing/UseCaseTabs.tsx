@@ -4,6 +4,7 @@ import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ShieldCheck } from "lucide-react";
+import { withBasePath } from "@/lib/asset-path";
 import type { LandingPageUseCaseItem } from "@/lib/car-queries";
 import { formatInrLakhs } from "@/lib/format";
 import { FUEL_TYPE_LABELS, SEGMENT_LABELS } from "@/lib/types";
@@ -148,7 +149,7 @@ export function UseCaseTabs({ useCases }: UseCaseTabsProps) {
                 <div>
                   <div className="mb-3 overflow-hidden rounded-xl bg-slate-950">
                     <Image
-                      src={item.imageUrl}
+                      src={withBasePath(item.imageUrl)}
                       alt={`${item.brandName} ${item.modelName}`}
                       width={640}
                       height={400}

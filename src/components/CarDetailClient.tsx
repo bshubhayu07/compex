@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { useCompareTray } from "@/components/CompareProvider";
 import { IMAGE_CREDITS_BY_MODEL_SLUG } from "@/data/image-credits";
+import { withBasePath } from "@/lib/asset-path";
 import { formatInrFull, formatInrLakhs, formatVerifiedDate } from "@/lib/format";
 import {
   FEATURE_GROUPS,
@@ -135,7 +136,7 @@ export function CarDetailClient({ car }: CarDetailProps) {
         <div className="lg:col-span-5">
           <div className="overflow-hidden rounded-2xl bg-slate-950">
             <Image
-              src={car.imageUrl}
+              src={withBasePath(car.imageUrl)}
               alt={`${car.brand.name} ${car.name} ${car.bodyStyle}`}
               width={640}
               height={400}

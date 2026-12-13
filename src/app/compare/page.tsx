@@ -1,44 +1,22 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
 import { ComparisonClient, type VariantPickerOption } from "@/components/ComparisonClient";
-import { getComparisonByVariantSlugs } from "@/lib/car-queries";
 import { prisma } from "@/lib/prisma";
-import { parseVariantSlugsSafe } from "@/lib/validation";
+import { getStaticAllVariantOptions } from "@/lib/static-catalog";
 
-export const dynamic = "force-dynamic";
+export const metadata: Metadata = {
+  title: "Compare Cars Side by Side",
+  description:
+    "Compare 2 to 4 Indian cars across SUV, MUV, and Sedan segments with best-value highlighting.",
+};
 
-interface ComparePageProps {
-  searchParams: Promise<Record<string, string | string[] | undefined>>;
-}
+export default async function ComparePage() {
+  let allVariants: VariantPickerOption[];
 
-export async function generateMetadata({ searchParams }: ComparePageProps): Promise<Metadata> {
-  const raw = await searchParams;
-  const slugs = parseVariantSlugsSafe(raw.variants);
-  if (slugs.length >= 2) {
-    const { matrix } = await getComparisonByVariantSlugs(slugs);
-    if (matrix.variants.length >= 2) {
-      const names = matrix.variants.map((v) => `${v.brandName} ${v.modelName}`).join(" vs ");
-      return {
-        title: `Compare ${names}`,
-        description: `Side-by-side comparison of ${names} across pricing, engine, mileage, safety, dimensions, and ownership specs in India.`,
-      };
-    }
-  }
-  return {
-    title: "Compare Cars Side by Side",
-    description:
-      "Compare 2 to 4 Indian cars across SUV, MUV, and Sedan segments with best-value highlighting.",
-  };
-}
-
-export default async function ComparePage({ searchParams }: ComparePageProps) {
-  const raw = await searchParams;
-  const slugs = parseVariantSlugsSafe(raw.variants);
-
-  const [comparison, allVariantsRaw] = await Promise.all([
-    slugs.length >= 2
-      ? getComparisonByVariantSlugs(slugs)
-      : Promise.resolve({ matrix: null, missingSlugs: slugs }),
-    prisma.variant.findMany({
+  if (process.env.STATIC_EXPORT === "1") {
+    allVariants = getStaticAllVariantOptions();
+  } else {
+    const allVariantsRaw = await prisma.variant.findMany({
       orderBy: [{ model: { brand: { name: "asc" } } }, { exShowroomInr: "asc" }],
       select: {
         slug: true,
@@ -52,21 +30,25 @@ export default async function ComparePage({ searchParams }: ComparePageProps) {
           },
         },
       },
-    }),
-  ]);
+    });
 
-  const allVariants: VariantPickerOption[] = allVariantsRaw.map((v) => ({
-    slug: v.slug,
-    label: `${v.model.brand.name} ${v.model.name} — ${v.name}`,
-    segment: v.model.segment,
-    priceInr: v.exShowroomInr,
-  }));
+    allVariants = allVariantsRaw.map((v) => ({
+      slug: v.slug,
+      label: `${v.model.brand.name} ${v.model.name} — ${v.name}`,
+      segment: v.model.segment,
+      priceInr: v.exShowroomInr,
+    }));
+  }
 
   return (
-    <ComparisonClient
-      matrix={comparison.matrix}
-      missingSlugs={comparison.missingSlugs}
-      allVariants={allVariants}
-    />
+    <Suspense
+      fallback={
+        <div className="mx-auto max-w-5xl px-4 py-12 text-sm text-slate-500">
+          Loading comparison...
+        </div>
+      }
+    >
+      <ComparisonClient matrix={null} missingSlugs={[]} allVariants={allVariants} />
+    </Suspense>
   );
 }

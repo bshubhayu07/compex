@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ExternalLink, ImageIcon } from "lucide-react";
 import { IMAGE_CREDITS } from "@/data/image-credits";
+import { withBasePath } from "@/lib/asset-path";
 
 export const metadata: Metadata = {
   title: "Image Credits & Licensing",
@@ -42,7 +43,7 @@ export default function CreditsPage() {
           >
             <Link href={`/cars/${credit.modelSlug}`} className="block overflow-hidden bg-slate-950">
               <Image
-                src={credit.imageUrl}
+                src={withBasePath(credit.imageUrl)}
                 alt={credit.modelName}
                 width={credit.width}
                 height={credit.height}
