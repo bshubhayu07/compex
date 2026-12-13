@@ -2,6 +2,8 @@
 
 Production-quality, mobile-first Next.js web application for comparing Indian-market cars across **SUV**, **MUV (MPV)**, and **Sedan** segments.
 
+**Live Website (Always Hosted via GitHub Pages):** [https://bshubhayu07.github.io/compex/](https://bshubhayu07.github.io/compex/)
+
 > **Disclaimer:** Prices and specs are indicative; verify with the dealer.
 
 ---
@@ -25,7 +27,17 @@ Production-quality, mobile-first Next.js web application for comparing Indian-ma
 
 ---
 
-## Deployment (Docker)
+## Deployment
+
+### GitHub Pages (Always-On Static Hosting)
+
+Every push to `main` triggers [.github/workflows/pages.yml](.github/workflows/pages.yml), which validates the dataset, builds a static Next.js export (`STATIC_EXPORT=1`) with client-side filtering and comparison in `./out`, and publishes directly to **[https://bshubhayu07.github.io/compex/](https://bshubhayu07.github.io/compex/)**.
+
+To build the static export locally:
+
+```bash
+npm run build:pages
+```
 
 ### Option A — Docker Compose (App + PostgreSQL 16)
 
@@ -94,3 +106,4 @@ Redeploy the previous immutable image tag (`ghcr.io/bshubhayu07/compex:<git-sha>
 - `npm run data:validate` — Validates segment/brand coverage, 20+ features per variant, bounds (no negative prices, ICE mileage <= 50 km/l), duplicate slugs, HTTPS source URLs, image file sizes, and credit entries
 - `npm test` — Vitest unit & API integration tests
 - `npm run build` — Generates Prisma client and builds production Next.js bundle
+- `npm run build:pages` — Builds the static GitHub Pages export in `./out` with `/compex` base path
