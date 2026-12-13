@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     siteName: "CarCompare India",
     title: "CarCompare India — Compare Any Car in India, Side by Side",
     description:
-      "Compare 36+ Indian cars across 13+ brands with 31 comparable specs, best-value highlights, and shareable links.",
+      "Compare 44 Indian cars (143 variants) across 13 brands with 31 comparable specs, best-value highlights, and shareable links.",
   },
   robots: {
     index: true,

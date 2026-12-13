@@ -11,11 +11,11 @@ test.describe("CarCompare India E2E Flows", () => {
     await expect(
       page.getByText("Prices and specs are indicative; verify with the dealer.")
     ).toBeVisible();
-    await expect(page.getByTestId("results-count")).toContainText("36");
+    await expect(page.getByTestId("results-count")).toContainText("44");
 
     // 2. Filter by SUV segment and select 2 cars
     await page.getByTestId("segment-tab-SUV").click();
-    await expect(page.getByTestId("results-count")).toContainText("16");
+    await expect(page.getByTestId("results-count")).toContainText("23");
     await page.getByTestId("compare-toggle-tata-nexon-creative-plus-petrol-mt").click();
     await page.getByTestId("compare-toggle-maruti-brezza-zxi-plus-at").click();
 
@@ -26,7 +26,7 @@ test.describe("CarCompare India E2E Flows", () => {
 
     // 4. Filter by MUV and add 4th car
     await page.getByTestId("segment-tab-MUV").click();
-    await expect(page.getByTestId("results-count")).toContainText("10");
+    await expect(page.getByTestId("results-count")).toContainText("11");
     await page.getByTestId("compare-toggle-maruti-ertiga-zxi-plus-at").click();
 
     // 5. Open comparison page from persistent Compare Tray
