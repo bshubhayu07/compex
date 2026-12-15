@@ -45,7 +45,7 @@ export async function GET(request: NextRequest) {
         status: 200,
         headers: {
           ...rlHeaders,
-          "Cache-Control": "public, max-age=60, s-maxage=300",
+          "Cache-Control": "public, max-age=0, must-revalidate",
         },
       }
     );

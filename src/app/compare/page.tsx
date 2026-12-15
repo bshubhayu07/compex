@@ -4,6 +4,8 @@ import { ComparisonClient, type VariantPickerOption } from "@/components/Compari
 import { prisma } from "@/lib/prisma";
 import { getStaticAllVariantOptions } from "@/lib/static-catalog";
 
+export const revalidate = 43200; // 12-hour ISR revalidation
+
 export const metadata: Metadata = {
   title: "Compare Cars Side by Side",
   description:

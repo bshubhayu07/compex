@@ -4,6 +4,8 @@ import { CompareProvider } from "@/components/CompareProvider";
 import { CompareTray } from "@/components/CompareTray";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
+import { getLatestDataUpdatedAt } from "@/lib/car-queries";
+import { getStaticLandingPageData } from "@/lib/static-catalog";
 import "./globals.css";
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -32,11 +34,16 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lastUpdatedAt =
+    process.env.STATIC_EXPORT === "1"
+      ? getStaticLandingPageData().stats.lastVerifiedAt
+      : await getLatestDataUpdatedAt();
+
   return (
     <html lang="en" suppressHydrationWarning className="h-full scroll-smooth antialiased">
       <body className="flex min-h-full flex-col">
@@ -48,7 +55,7 @@ export default function RootLayout({
           <main id="main-content" className="flex-1 pb-24">
             {children}
           </main>
-          <SiteFooter />
+          <SiteFooter lastUpdatedAt={lastUpdatedAt} />
           <CompareTray />
         </CompareProvider>
       </body>

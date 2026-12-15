@@ -274,6 +274,8 @@ export async function getCarDetailBySlug(slug: string) {
     summary: model.summary,
     sourceUrl: model.sourceUrl,
     lastVerifiedAt: model.lastVerifiedAt.toISOString(),
+    isCommunitySubmitted: model.isCommunitySubmitted,
+    verifiedByLabel: model.verifiedByLabel,
     brand: {
       id: model.brand.id,
       name: model.brand.name,
@@ -304,6 +306,8 @@ export async function getCarDetailBySlug(slug: string) {
       isFlagship: v.isFlagship,
       sourceUrl: v.sourceUrl,
       lastVerifiedAt: v.lastVerifiedAt.toISOString(),
+      isCommunitySubmitted: v.isCommunitySubmitted,
+      verifiedByLabel: v.verifiedByLabel,
       valuesByFeatureKey: Object.fromEntries(
         v.featureValues.map((fv) => [
           fv.feature.key,
@@ -375,6 +379,8 @@ export async function getComparisonByVariantSlugs(
       transmission: v.transmission as TransmissionType,
       sourceUrl: v.sourceUrl,
       lastVerifiedAt: v.lastVerifiedAt.toISOString(),
+      isCommunitySubmitted: v.isCommunitySubmitted,
+      verifiedByLabel: v.verifiedByLabel,
     },
     valuesByFeatureKey: Object.fromEntries(
       v.featureValues.map((fv) => [
@@ -544,4 +550,15 @@ export async function getLandingPageData() {
       underTenLakh: pickUseCase(useCaseSlugGroups.underTenLakh),
     },
   };
+}
+
+export async function getLatestDataUpdatedAt(): Promise<string> {
+  try {
+    const latestVariant = await prisma.variant.aggregate({
+      _max: { lastVerifiedAt: true },
+    });
+    return (latestVariant._max.lastVerifiedAt ?? new Date("2026-12-12")).toISOString();
+  } catch {
+    return new Date("2026-12-12").toISOString();
+  }
 }

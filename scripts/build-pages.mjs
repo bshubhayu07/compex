@@ -7,15 +7,34 @@ const outDir = path.join(root, "out");
 const nextDir = path.join(root, ".next");
 const apiDir = path.join(root, "src", "app", "api");
 const apiStashDir = path.join(root, "src", "_api_disabled_for_pages_build");
+const adminDir = path.join(root, "src", "app", "admin");
+const adminStashDir = path.join(root, "src", "_admin_disabled_for_pages_build");
+const submitDir = path.join(root, "src", "app", "submit");
+const submitStashDir = path.join(root, "src", "_submit_disabled_for_pages_build");
 const basePath = (process.env.NEXT_PUBLIC_BASE_PATH ?? "/compex").replace(/\/+$/, "");
 const siteUrl = (
   process.env.NEXT_PUBLIC_SITE_URL ?? `https://bshubhayu07.github.io${basePath}`
 ).replace(/\/+$/, "");
 
-function restoreApiDir() {
-  if (fs.existsSync(apiStashDir) && !fs.existsSync(apiDir)) {
-    fs.renameSync(apiStashDir, apiDir);
+function stashPair(liveDir, stashDir) {
+  if (fs.existsSync(liveDir)) {
+    if (fs.existsSync(stashDir)) {
+      fs.rmSync(stashDir, { recursive: true, force: true });
+    }
+    fs.renameSync(liveDir, stashDir);
   }
+}
+
+function restorePair(liveDir, stashDir) {
+  if (fs.existsSync(stashDir) && !fs.existsSync(liveDir)) {
+    fs.renameSync(stashDir, liveDir);
+  }
+}
+
+function restoreApiDir() {
+  restorePair(apiDir, apiStashDir);
+  restorePair(adminDir, adminStashDir);
+  restorePair(submitDir, submitStashDir);
 }
 
 process.on("SIGINT", () => {
@@ -32,12 +51,9 @@ fs.rmSync(nextDir, { recursive: true, force: true });
 
 execSync("npx prisma generate && npx tsc --noEmit", { stdio: "inherit" });
 
-if (fs.existsSync(apiDir)) {
-  if (fs.existsSync(apiStashDir)) {
-    fs.rmSync(apiStashDir, { recursive: true, force: true });
-  }
-  fs.renameSync(apiDir, apiStashDir);
-}
+stashPair(apiDir, apiStashDir);
+stashPair(adminDir, adminStashDir);
+stashPair(submitDir, submitStashDir);
 
 try {
   execSync("npx prisma generate && npx next build --webpack", {

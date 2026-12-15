@@ -4,6 +4,8 @@ import { CarCatalogClient } from "@/components/CarCatalogClient";
 import { getCatalogFilterMetadata, listCatalogCars } from "@/lib/car-queries";
 import { getStaticCatalogFilterMetadata, listStaticCatalogCars } from "@/lib/static-catalog";
 
+export const revalidate = 43200; // 12-hour ISR revalidation
+
 export const metadata: Metadata = {
   title: "Browse Indian Cars — SUV, MUV & Sedan Catalog",
   description:

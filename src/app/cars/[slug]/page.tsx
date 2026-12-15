@@ -7,6 +7,8 @@ import { formatInrLakhs } from "@/lib/format";
 import { getStaticCarDetailBySlug } from "@/lib/static-catalog";
 import { slugSchema } from "@/lib/validation";
 
+export const revalidate = 43200; // 12-hour ISR revalidation
+
 interface CarDetailPageProps {
   params: Promise<{ slug: string }>;
 }

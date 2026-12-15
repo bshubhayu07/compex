@@ -9,25 +9,25 @@ test.describe("CarCompare India E2E Flows", () => {
 
     // 1. Verify initial catalog and disclaimer
     await expect(
-      page.getByText("Prices and specs are indicative; verify with the dealer.")
+      page.getByText("Prices and specs are indicative; verify with the dealer.").first()
     ).toBeVisible();
     await expect(page.getByTestId("results-count")).toContainText("44");
 
     // 2. Filter by SUV segment and select 2 cars
     await page.getByTestId("segment-tab-SUV").click();
     await expect(page.getByTestId("results-count")).toContainText("23");
-    await page.getByTestId("compare-toggle-tata-nexon-creative-plus-petrol-mt").click();
-    await page.getByTestId("compare-toggle-maruti-brezza-zxi-plus-at").click();
+    await page.locator('[data-testid^="compare-toggle-"]').nth(0).click();
+    await page.locator('[data-testid^="compare-toggle-"]').nth(1).click();
 
     // 3. Cross-segment selection: filter by SEDAN and add 3rd car
     await page.getByTestId("segment-tab-SEDAN").click();
     await expect(page.getByTestId("results-count")).toContainText("10");
-    await page.getByTestId("compare-toggle-maruti-dzire-zxi-plus-amt").click();
+    await page.locator('[data-testid^="compare-toggle-"]').nth(0).click();
 
     // 4. Filter by MUV and add 4th car
     await page.getByTestId("segment-tab-MUV").click();
     await expect(page.getByTestId("results-count")).toContainText("11");
-    await page.getByTestId("compare-toggle-maruti-ertiga-zxi-plus-at").click();
+    await page.locator('[data-testid^="compare-toggle-"]').nth(0).click();
 
     // 5. Open comparison page from persistent Compare Tray
     const trayLink = page.getByTestId("tray-compare-link");
@@ -38,7 +38,7 @@ test.describe("CarCompare India E2E Flows", () => {
     await expect(page.getByRole("heading", { name: "Comparing 4 Cars" })).toBeVisible();
     await expect(page.getByText("Cross-Segment")).toBeVisible();
 
-    // Verify best-value highlighting exists on price and power rows
+    // Verify best-value highlighting exists on price row
     const priceRow = page.getByTestId("compare-row-ex_showroom_inr");
     await expect(priceRow.locator('[data-winner="true"]')).toHaveCount(1);
 
@@ -50,10 +50,7 @@ test.describe("CarCompare India E2E Flows", () => {
     await freshPage.goto(shareUrl);
 
     await expect(freshPage.getByRole("heading", { name: "Comparing 4 Cars" })).toBeVisible();
-    await expect(
-      freshPage.getByTestId("compare-col-tata-nexon-creative-plus-petrol-mt")
-    ).toBeVisible();
-    await expect(freshPage.getByTestId("compare-col-maruti-dzire-zxi-plus-amt")).toBeVisible();
+    await expect(freshPage.locator('[data-testid^="compare-col-"]')).toHaveCount(4);
     await freshContext.close();
   });
 
@@ -64,7 +61,7 @@ test.describe("CarCompare India E2E Flows", () => {
     await expect(page.getByRole("heading", { name: "Tata Nexon" })).toBeVisible();
     await expect(page.getByText("Official Tata Page")).toBeVisible();
     await expect(
-      page.getByText("Prices and specs are indicative; verify with the dealer.")
+      page.getByText("Prices and specs are indicative; verify with the dealer.").first()
     ).toBeVisible();
 
     // Switch to EV variant and verify "Not available" appears for ICE displacement

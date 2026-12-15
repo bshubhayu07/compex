@@ -1,7 +1,9 @@
 import Link from "next/link";
 import { AlertTriangle, CarFront } from "lucide-react";
+import { formatVerifiedDate } from "@/lib/format";
 
-export function SiteFooter() {
+export function SiteFooter({ lastUpdatedAt }: { lastUpdatedAt?: string }) {
+  const formattedLastUpdated = lastUpdatedAt ? formatVerifiedDate(lastUpdatedAt) : "12 Dec 2026";
   return (
     <footer className="mt-auto border-t border-slate-200 bg-white py-12 dark:border-slate-800 dark:bg-slate-950">
       <div className="mx-auto max-w-7xl space-y-10 px-4 sm:px-6">
@@ -131,6 +133,11 @@ export function SiteFooter() {
                 </Link>
               </li>
               <li>
+                <Link href="/submit" className="hover:text-blue-700 dark:hover:text-blue-400">
+                  Submit a missing car
+                </Link>
+              </li>
+              <li>
                 <Link href="/sitemap.xml" className="hover:text-blue-700 dark:hover:text-blue-400">
                   Sitemap
                 </Link>
@@ -189,7 +196,13 @@ export function SiteFooter() {
           <p>
             © {new Date().getFullYear()} CarCompare India. Open-source specification comparison.
           </p>
-          <p>Indicative INR pricing · Official OEM &amp; NCAP citations</p>
+          <p data-testid="footer-last-updated">
+            Data last updated:{" "}
+            <strong className="font-semibold text-slate-700 dark:text-slate-300">
+              {formattedLastUpdated}
+            </strong>{" "}
+            · Indicative INR pricing · Official OEM &amp; NCAP citations
+          </p>
         </div>
       </div>
     </footer>

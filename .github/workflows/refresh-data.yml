@@ -1,0 +1,104 @@
+name: Scheduled Car Data Refresh
+
+on:
+  schedule:
+    - cron: "0 2 * * 1" # Every Monday at 02:00 UTC (07:30 IST)
+  workflow_dispatch:
+    inputs:
+      check_all:
+        description: "Check all variants regardless of 60-day age threshold"
+        required: false
+        default: "false"
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  refresh-report:
+    name: Polite OEM Source Audit & Diff Report
+    runs-on: ubuntu-latest
+
+    env:
+      DATABASE_URL: ${{ secrets.DATABASE_URL || 'file:./dev.db' }}
+      NEXT_PUBLIC_SITE_URL: "http://localhost:3000"
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Prepare database client (SQLite fallback when no production DATABASE_URL secret)
+        run: |
+          npm run db:generate
+          if [ -z "${{ secrets.DATABASE_URL }}" ]; then
+            npm run db:push
+            npm run db:seed
+          fi
+
+      - name: Validate dataset integrity
+        run: npm run data:validate
+
+      - name: Run polite scheduled refresh audit (never overwrites live data)
+        run: |
+          FLAGS="--report=refresh-report.md"
+          if [ "${{ github.event.inputs.check_all }}" = "true" ]; then
+            FLAGS="$FLAGS --check-all"
+          fi
+          npx tsx scripts/refresh-data.ts $FLAGS
+
+      - name: Upload refresh report artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: data-refresh-report
+          path: refresh-report.md
+
+      - name: Create or update review issue with diff report
+        uses: actions/github-script@v7
+        with:
+          script: |
+            const fs = require("node:fs");
+            const report = fs.readFileSync("refresh-report.md", "utf8");
+            const hasAttention =
+              !report.includes("**Detected numeric diffs:** 0") ||
+              !report.includes("**Flagged > 60 days since verification:** 0") ||
+              !report.includes("**Dataset validation errors:** 0");
+
+            if (!hasAttention && "${{ github.event_name }}" === "schedule") {
+              core.info("All catalog entries verified within 60 days and clean. Skipping issue creation.");
+              return;
+            }
+
+            const titlePrefix = "[Data Refresh] Scheduled OEM Spec & Freshness Report";
+            const { data: issues } = await github.rest.issues.listForRepo({
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              state: "open",
+              per_page: 25,
+            });
+            const existing = issues.find((i) => i.title.startsWith(titlePrefix));
+
+            if (existing) {
+              await github.rest.issues.update({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                issue_number: existing.number,
+                body: report,
+              });
+            } else {
+              await github.rest.issues.create({
+                owner: context.repo.owner,
+                repo: context.repo.repo,
+                title: `${titlePrefix} (${new Date().toISOString().slice(0, 10)})`,
+                body: report,
+              });
+            }

@@ -20,6 +20,8 @@ import { getLandingPageData } from "@/lib/car-queries";
 import { formatVerifiedDate } from "@/lib/format";
 import { getStaticLandingPageData } from "@/lib/static-catalog";
 
+export const revalidate = 43200; // 12-hour ISR revalidation
+
 export const metadata: Metadata = {
   title: "Compare Any Car in India, Side by Side | CarCompare India",
   description:

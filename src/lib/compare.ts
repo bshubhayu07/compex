@@ -45,6 +45,8 @@ export interface ComparableVariantHeader {
   transmission: TransmissionType;
   sourceUrl: string;
   lastVerifiedAt: string;
+  isCommunitySubmitted?: boolean;
+  verifiedByLabel?: string | null;
 }
 
 export interface ComparableRow {

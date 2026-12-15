@@ -7,10 +7,13 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { AlertTriangle, Award, Check, Copy, ExternalLink, Plus, Scale, X } from "lucide-react";
 import type { ComparisonMatrixResult } from "@/lib/compare";
 import { withBasePath } from "@/lib/asset-path";
+import { isOutdatedEntry } from "@/lib/data-freshness";
 import { formatInrLakhs, formatVerifiedDate } from "@/lib/format";
 import { getStaticComparisonByVariantSlugs } from "@/lib/static-catalog";
 import { SEGMENT_LABELS } from "@/lib/types";
 import { parseVariantSlugsSafe } from "@/lib/validation";
+
+const IS_STATIC_EXPORT = process.env.NEXT_PUBLIC_STATIC_EXPORT === "1";
 
 export interface VariantPickerOption {
   slug: string;
@@ -59,18 +62,77 @@ export function ComparisonClient({
   const [copied, setCopied] = useState(false);
   const [selectedToAdd, setSelectedToAdd] = useState("");
   const [builderSelection, setBuilderSelection] = useState<string[]>([]);
+  const [serverFetchResult, setServerFetchResult] = useState<{
+    variantsKey: string;
+    matrix: ComparisonMatrixResult | null;
+    missingSlugs: string[];
+  } | null>(null);
 
   const rawVariantsParam = searchParams.get("variants");
-  const { matrix, missingSlugs } = useMemo(() => {
+  const parsedSlugs = useMemo(
+    () => parseVariantSlugsSafe(rawVariantsParam ?? undefined),
+    [rawVariantsParam]
+  );
+  const variantsKey = parsedSlugs.join(",");
+
+  const optimisticStatic = useMemo(() => {
     if (initialMatrix && !rawVariantsParam) {
       return { matrix: initialMatrix, missingSlugs: initialMissingSlugs };
     }
-    const slugs = parseVariantSlugsSafe(rawVariantsParam ?? undefined);
-    if (slugs.length < 2) {
-      return { matrix: null, missingSlugs: slugs };
+    if (parsedSlugs.length < 2) {
+      return { matrix: null, missingSlugs: parsedSlugs };
     }
-    return getStaticComparisonByVariantSlugs(slugs);
-  }, [initialMatrix, initialMissingSlugs, rawVariantsParam]);
+    return getStaticComparisonByVariantSlugs(parsedSlugs);
+  }, [initialMatrix, initialMissingSlugs, rawVariantsParam, parsedSlugs]);
+
+  useEffect(() => {
+    if (IS_STATIC_EXPORT || parsedSlugs.length < 2) return;
+    let cancelled = false;
+    fetch(`/api/compare?variants=${encodeURIComponent(variantsKey)}`, { cache: "no-store" })
+      .then(async (res) => {
+        if (cancelled) return;
+        const body = (await res.json()) as {
+          matrix?: ComparisonMatrixResult;
+          missingSlugs?: string[];
+        };
+        if (res.ok && body.matrix) {
+          setServerFetchResult({
+            variantsKey,
+            matrix: body.matrix,
+            missingSlugs: body.missingSlugs ?? [],
+          });
+        } else {
+          setServerFetchResult({
+            variantsKey,
+            matrix: null,
+            missingSlugs: body.missingSlugs ?? parsedSlugs,
+          });
+        }
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setServerFetchResult({
+            variantsKey,
+            matrix: null,
+            missingSlugs: parsedSlugs,
+          });
+        }
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [parsedSlugs, variantsKey]);
+
+  const waitingForServer =
+    !IS_STATIC_EXPORT &&
+    parsedSlugs.length >= 2 &&
+    optimisticStatic.missingSlugs.length > 0 &&
+    serverFetchResult?.variantsKey !== variantsKey;
+
+  const { matrix, missingSlugs } =
+    !IS_STATIC_EXPORT && serverFetchResult?.variantsKey === variantsKey
+      ? { matrix: serverFetchResult.matrix, missingSlugs: serverFetchResult.missingSlugs }
+      : optimisticStatic;
 
   useEffect(() => {
     if (matrix && matrix.variants.length >= 2) {
@@ -97,6 +159,14 @@ export function ComparisonClient({
       setCopied(false);
     }
   };
+
+  if (waitingForServer) {
+    return (
+      <div className="mx-auto max-w-5xl px-4 py-12 text-center text-sm text-slate-600 dark:text-slate-400">
+        Loading side-by-side comparison...
+      </div>
+    );
+  }
 
   if (!matrix || matrix.variants.length < 2) {
     return (
@@ -390,6 +460,16 @@ export function ComparisonClient({
                         <ExternalLink className="h-3 w-3" aria-hidden="true" />
                       </a>
                       <span>• Verified {formatVerifiedDate(variant.lastVerifiedAt)}</span>
+                      {isOutdatedEntry(variant.lastVerifiedAt) ? (
+                        <span className="rounded bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-900 dark:bg-amber-950/60 dark:text-amber-300">
+                          May be outdated
+                        </span>
+                      ) : null}
+                      {variant.isCommunitySubmitted ? (
+                        <span className="rounded bg-emerald-50 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300">
+                          Community verified
+                        </span>
+                      ) : null}
                     </div>
                   </div>
                 </th>

@@ -28,9 +28,11 @@ model CarModel {
   bodyStyle      String
   imageUrl       String
   summary        String
-  sourceUrl      String
-  lastVerifiedAt DateTime
-  variants       Variant[]
+  sourceUrl            String
+  lastVerifiedAt       DateTime
+  isCommunitySubmitted Boolean   @default(false)
+  verifiedByLabel      String?
+  variants             Variant[]
   createdAt      DateTime  @default(now())
   updatedAt      DateTime  @updatedAt
 
@@ -51,9 +53,11 @@ model Variant {
   mileageNumeric Float?
   safetyStars    Int?
   isFlagship     Boolean        @default(false)
-  sourceUrl      String
-  lastVerifiedAt DateTime
-  featureValues  FeatureValue[]
+  sourceUrl            String
+  lastVerifiedAt       DateTime
+  isCommunitySubmitted Boolean        @default(false)
+  verifiedByLabel      String?
+  featureValues        FeatureValue[]
   createdAt      DateTime       @default(now())
   updatedAt      DateTime       @updatedAt
 
@@ -89,4 +93,24 @@ model FeatureValue {
 
   @@unique([variantId, featureId])
   @@index([featureId])
+}
+
+model CarSubmission {
+  id                  String    @id @default(cuid())
+  payload             String
+  brandName           String
+  modelName           String
+  variantName         String
+  segment             String
+  sourceUrl           String
+  submitterEmail      String?
+  status              String    @default("PENDING")
+  reviewNotes         String?
+  ipHash              String
+  approvedVariantSlug String?
+  createdAt           DateTime  @default(now())
+  reviewedAt          DateTime?
+
+  @@index([status, createdAt])
+  @@index([brandName, modelName, variantName])
 }
